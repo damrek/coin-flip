@@ -21,6 +21,14 @@ export type StringKey =
   | 'statsHeadsPct'
   | 'streakNow'
   | 'bestStreaks'
+  | 'insightsTitle'
+  | 'chartLabel'
+  | 'fairness'
+  | 'fairnessUnknown'
+  | 'fairnessBalanced'
+  | 'fairnessHeads'
+  | 'fairnessTails'
+  | 'statsWindow'
   | 'soundOn'
   | 'soundOff'
   | 'collapse'
@@ -47,6 +55,14 @@ export const STRINGS: Record<Lang, StringTable> = {
     statsHeadsPct: 'Cara %',
     streakNow: 'Racha actual',
     bestStreaks: 'Mejor racha',
+    insightsTitle: 'Análisis',
+    chartLabel: 'Evolución de caras',
+    fairness: 'Equidad',
+    fairnessUnknown: 'Datos insuficientes',
+    fairnessBalanced: 'Equilibrada',
+    fairnessHeads: 'Sesgo a cara',
+    fairnessTails: 'Sesgo a cruz',
+    statsWindow: 'Últimos lanzamientos guardados',
     soundOn: 'Activar sonido',
     soundOff: 'Desactivar sonido',
     collapse: 'Ocultar',
@@ -70,6 +86,14 @@ export const STRINGS: Record<Lang, StringTable> = {
     statsHeadsPct: 'Heads %',
     streakNow: 'Current streak',
     bestStreaks: 'Best streaks',
+    insightsTitle: 'Insights',
+    chartLabel: 'Heads share over time',
+    fairness: 'Fairness',
+    fairnessUnknown: 'Not enough data',
+    fairnessBalanced: 'Balanced',
+    fairnessHeads: 'Heads bias',
+    fairnessTails: 'Tails bias',
+    statsWindow: 'Recent saved tosses',
     soundOn: 'Turn sound on',
     soundOff: 'Turn sound off',
     collapse: 'Hide',
