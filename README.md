@@ -1,35 +1,20 @@
 # Coin Flip
 
-A tap-to-flip coin that settles the argument. Tap the coin, it spins, it lands,
-and the history keeps score.
+A tap-to-flip coin that settles the argument — [live demo](https://damrek.github.io/coin-flip/).
 
-**Live demo: https://damrek.github.io/coin-flip/**
+![Coin flip app showing the 3D aureus, tally, stats and flip history](assets/screenshot.png)
 
-![TypeScript, HTML and CSS](https://img.shields.io/badge/stack-TypeScript%20%2F%20HTML%20%2F%20CSS-informational)
-![Runtime dependency: three.js](https://img.shields.io/badge/runtime-three.js-informational)
-![TypeScript bundled with tsdown](https://img.shields.io/badge/build-tsdown-informational)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-
-![Screenshot of the coin flip app showing the 3D aureus, a 4/4 tally with flip stats, and a history of eight flips](assets/screenshot.png)
+![Stack: TypeScript / HTML / CSS](https://img.shields.io/badge/stack-TypeScript%20%2F%20HTML%20%2F%20CSS-informational) ![Runtime: three.js](https://img.shields.io/badge/runtime-three.js-informational) ![Build: tsdown](https://img.shields.io/badge/build-tsdown-informational) [![MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 ## Features
 
-- Photogrammetry-scanned Roman aureus rendered in WebGL with three.js, with the drawn SVG coin as fallback
-- Flip animation with a drop shadow that scales with the lift
-- Coin faces drawn as inline SVG (a classical medallion for heads, a cross pattée for tails)
-- Running heads/tails tally
-- Flip stats with heads %, current streak, and best streaks per side
-- Optional WebAudio flip sounds (tick at the apex, thud on landing) with haptics, off by default and persisted in `localStorage`
-- Adjustable flip speed from 0.5× to 2×, persisted in `localStorage`; the tick and the thud follow the chosen duration
-- Scrollable history of the last 50 flips, persisted in `localStorage`
-- Collapsible history panel, with its expanded/collapsed state persisted in `localStorage`
-- Spanish / English language selector
-- Respects `prefers-reduced-motion`: the result is announced without the animation
-- Keyboard accessible, with `aria-pressed`, `role="status"` and `aria-live` regions
+- Photogrammetry-scanned Roman aureus in WebGL, with inline SVG coin faces as fallback; animated flip with a lift-aware shadow
+- Tally, heads %, current and best streaks, plus a heads-% timeline and a 95% fairness check (needs at least 10 tosses)
+- Scrollable, collapsible history of the last 50 flips; optional sound and haptics, adjustable speed, ES/EN selector
+- Installable PWA: the service worker caches the shell and the full 3D model for offline use
+- Reduced-motion support, keyboard access and `aria-live` result announcements
 
 ## Run it
-
-Install dependencies, build the bundle, then serve the repo root:
 
 ```bash
 npm install
@@ -37,48 +22,29 @@ npm run build
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>.
+Open <http://localhost:8000>. Checks: `npm test`, `npm run lint`, `npm run typecheck`,
+`npm run format:check`. Tests use Node's built-in runner with a local TypeScript
+specifier hook, so no test dependency is installed.
 
-## How it works
+## Layout
 
-| File | Role |
-| --- | --- |
-| `index.html` | Markup, i18n hooks via `data-i18n`, inline SVG coin faces |
-| `style.css` | Layout, glow background, flip animation, scrollbar styling |
-| `src/main.ts` | Bundle entry: queries the DOM and wires events |
-| `src/game.ts` | Flip state machine and outcome logic |
-| `src/coin3d.ts` | three.js scene, the scanned aureus and its flip tween |
-| `src/ui.ts` | DOM rendering, language switching, history view |
-| `src/store.ts` | `localStorage` persistence for history, language, sound |
-| `src/stats.ts` | Tally, heads %, streaks |
-| `src/sound.ts` | WebAudio tick/thud and haptics |
-| `src/speed.ts` | Flip-speed factor, `--flip-duration` and sound timing |
-| `src/i18n.ts` | Spanish/English strings |
-| `src/config.ts` | Shared constants |
-| `assets/models/aureus/` | CC0 scan of the coin, loaded at runtime by `GLTFLoader` |
-| `dist/` | Built minified IIFE bundle loaded by `index.html` (gitignored, produced by `npm run build`) |
+- `index.html`, `style.css` — markup, i18n hooks, SVG faces, layout and animation
+- `src/main.ts`, `game.ts`, `coin3d.ts` — wiring, flip state machine, three.js scene
+- `src/ui.ts`, `stats.ts`, `store.ts`, `i18n.ts` — rendering, insights, persistence, ES/EN
+- `src/sound.ts`, `speed.ts`, `config.ts` — audio/haptics, speed factor, constants
+- `manifest.webmanifest`, `sw.js`, `assets/icon.svg` — install metadata and offline caches
+- `assets/models/aureus/` — CC0 coin scan loaded by `GLTFLoader`; `dist/` — generated bundle
 
 State lives in four `localStorage` keys: `coinflip.history.v1`, `coinflip.lang`,
-`coinflip.sound.v1` (`on`/`off`, default `off`), and `coinflip.flip-speed.v1`
-(`0.5`–`2`, default `1`).
-Clearing the history empties the first one and leaves the rest untouched.
+`coinflip.sound.v1` (`off` by default) and `coinflip.flip-speed.v1` (default `1`).
+Clearing history leaves the other preferences untouched; insights add no new key.
 
-## Deploy
-
-GitHub Pages deploys on every push to `main`: the Actions workflow installs
-dependencies, runs `npm run build`, and publishes the repo root (including the
-fresh `dist/` bundle) to Pages.
-
-## Contributing
-
-Issues and pull requests are welcome.
+GitHub Pages deploys every push to `main` after `npm run build`.
 
 ## Credits
 
-The 3D coin is a CC0 scan of an aureus of Marcus Aurelius (165 AD) by the
-Musée Saint-Raymond, digitised by IMA Solutions from photographs by Daniel
-Martin. `assets/models/aureus/license.txt` keeps the original notice.
-
-## License
+3D coin: CC0 scan of an aureus of Marcus Aurelius (165 AD) by the Musée
+Saint-Raymond, digitised by IMA Solutions from photographs by Daniel Martin.
+See `assets/models/aureus/license.txt`.
 
 [MIT](LICENSE) © 2026 damrek

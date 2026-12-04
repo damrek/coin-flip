@@ -612,6 +612,78 @@ body {
   white-space: nowrap;
 }
 
+/* Advanced insights: the heads-% timeline and the fairness verdict. */
+.insights {
+  margin: 0 0 0.7rem;
+  padding: 0.5rem 0.55rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+}
+
+.insights__title {
+  margin: 0 0 0.35rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.insights__chart {
+  height: 48px;
+  margin-bottom: 0.4rem;
+}
+
+.insights__chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.insights__guide {
+  fill: none;
+  stroke: rgba(244, 239, 230, 0.2);
+  stroke-width: 1;
+  stroke-dasharray: 3 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.insights__area {
+  fill: rgba(217, 161, 58, 0.14);
+}
+
+.insights__line {
+  fill: none;
+  stroke: var(--gold-2);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.insights__fairness {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+}
+
+.insights__fairness strong {
+  color: var(--gold-2);
+  font-weight: 600;
+  text-align: right;
+}
+
+.insights__window {
+  margin: 0.25rem 0 0;
+  font-size: 0.6rem;
+  color: var(--ink-dim);
+  opacity: 0.7;
+}
+
 .history__list {
   display: flex;
   flex-direction: column;

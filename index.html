@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Moneda</title>
   <meta name="description" id="metaDescription" content="Lanza la moneda y deja que decida.">
+  <meta name="theme-color" content="#12100d">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./assets/icon.svg">
+  <link rel="apple-touch-icon" href="./assets/icon.svg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -58,6 +62,13 @@
         <dd class="stats__value" id="statsBest">–</dd>
       </div>
     </dl>
+
+    <section class="insights" aria-labelledby="insightsTitle">
+      <h3 class="insights__title" id="insightsTitle" data-i18n="insightsTitle">Análisis</h3>
+      <div class="insights__chart" id="statsChart" role="img" aria-label="Evolución de caras"></div>
+      <p class="insights__fairness"><span data-i18n="fairness">Equidad</span> <strong id="statsFairness">Datos insuficientes</strong></p>
+      <p class="insights__window"><span data-i18n="statsWindow">Últimos lanzamientos guardados</span>: <span id="statsWindowCount">0</span></p>
+    </section>
 
     <ol class="history__list" id="historyList" aria-live="polite"></ol>
     </div>
