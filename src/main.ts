@@ -62,6 +62,13 @@ export function init(): void {
       if (ok) document.documentElement.classList.add('is-3d');
     });
   }
+
+  // Offline support is progressive: a failed registration costs nothing.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      void navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
 }
 
 init();

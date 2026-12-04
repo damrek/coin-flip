@@ -1,0 +1,18 @@
+{
+  "name": "Coin Flip — Moneda",
+  "short_name": "Moneda",
+  "description": "Lanza la moneda y deja que decida.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#12100d",
+  "theme_color": "#12100d",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
