@@ -9,6 +9,7 @@ A tap-to-flip coin that settles the argument — [live demo](https://damrek.gith
 ## Features
 
 - Photogrammetry-scanned Roman aureus in WebGL, with inline SVG coin faces as fallback; animated flip with a lift-aware shadow
+- Coin zoom from 1× to 2× via +/− buttons, wheel or two-finger pinch, with a reset button (session-only, works on both 3D and SVG coins)
 - Tally, heads %, current and best streaks, plus a heads-% timeline and a 95% fairness check (needs at least 10 tosses)
 - Scrollable, collapsible history of the last 50 flips; optional sound and haptics, adjustable speed, ES/EN selector
 - Installable PWA: the service worker caches the shell and the full 3D model for offline use
@@ -31,7 +32,7 @@ specifier hook, so no test dependency is installed.
 - `index.html`, `style.css` — markup, i18n hooks, SVG faces, layout and animation
 - `src/main.ts`, `game.ts`, `coin3d.ts` — wiring, flip state machine, three.js scene
 - `src/ui.ts`, `stats.ts`, `store.ts`, `i18n.ts` — rendering, insights, persistence, ES/EN
-- `src/sound.ts`, `speed.ts`, `config.ts` — audio/haptics, speed factor, constants
+- `src/sound.ts`, `speed.ts`, `zoom.ts`, `config.ts` — audio/haptics, speed factor, coin zoom, constants
 - `manifest.webmanifest`, `sw.js`, `assets/icon.svg` — install metadata and offline caches
 - `assets/models/aureus/` — CC0 coin scan loaded by `GLTFLoader`; `dist/` — generated bundle
 

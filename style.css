@@ -18,6 +18,8 @@
   --flip-duration: 1400ms;
   --coin-size: clamp(150px, 26vmin, 210px);
   --lift-height: clamp(120px, 22vmin, 190px);
+  --coin-zoom: 1;
+  --lift: calc(var(--lift-height) / var(--coin-zoom));
 }
 
 *,
@@ -136,7 +138,7 @@ body {
 .shadow {
   position: absolute;
   bottom: -14px;
-  width: calc(var(--coin-size) * 0.92);
+  width: calc(var(--coin-size) * 0.92 * var(--coin-zoom));
   height: 26px;
   border-radius: 50%;
   background: radial-gradient(
@@ -152,8 +154,8 @@ body {
 .coin {
   position: relative;
   display: block;
-  width: var(--coin-size);
-  height: var(--coin-size);
+  width: calc(var(--coin-size) * var(--coin-zoom));
+  height: calc(var(--coin-size) * var(--coin-zoom));
   padding: 0;
   border: 0;
   background: none;
@@ -161,6 +163,8 @@ body {
   border-radius: 50%;
   -webkit-tap-highlight-color: transparent;
   transform-style: preserve-3d;
+  /* Two-finger pinch is handled by src/zoom.ts instead of the browser. */
+  touch-action: none;
 }
 
 .coin:focus-visible {
@@ -254,8 +258,10 @@ body {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 260%;
-  height: 260%;
+  /* Keep the WebGL canvas at a constant pixel size across zoom levels: the
+     camera frustum provides the magnification, so no renderer resize is needed. */
+  width: calc(260% / var(--coin-zoom));
+  height: calc(260% / var(--coin-zoom));
   display: none;
   transform: translate(-50%, -50%);
   pointer-events: none;
@@ -288,7 +294,7 @@ body {
     animation-timing-function: cubic-bezier(0.18, 0.9, 0.32, 1);
   }
   45% {
-    transform: translateY(calc(var(--lift-height) * -1));
+    transform: translateY(calc(var(--lift) * -1));
     animation-timing-function: cubic-bezier(0.55, 0.02, 0.75, 0.35);
   }
   100% {
@@ -489,6 +495,65 @@ body {
   color: var(--gold-2);
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------
+   Coin zoom
+   ------------------------------------------------------------ */
+
+.zoom {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.zoom__btn {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  backdrop-filter: blur(10px);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.zoom__btn:hover:not(:disabled) {
+  background: rgba(217, 161, 58, 0.18);
+  color: var(--gold-2);
+}
+
+.zoom__btn:focus-visible {
+  outline: 2px solid var(--gold-2);
+  outline-offset: 2px;
+}
+
+.zoom__btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.zoom__btn--reset {
+  font-size: 0.85rem;
+}
+
+.zoom__value {
+  min-width: 2.8em;
+  color: var(--gold-2);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
 }
 
 /* ------------------------------------------------------------

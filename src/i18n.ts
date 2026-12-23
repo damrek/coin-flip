@@ -33,7 +33,11 @@ export type StringKey =
   | 'soundOff'
   | 'collapse'
   | 'expand'
-  | 'speed';
+  | 'speed'
+  | 'zoomGroup'
+  | 'zoomIn'
+  | 'zoomOut'
+  | 'zoomReset';
 
 export type StringTable = Record<StringKey, string>;
 
@@ -68,6 +72,10 @@ export const STRINGS: Record<Lang, StringTable> = {
     collapse: 'Ocultar',
     expand: 'Mostrar',
     speed: 'Vel',
+    zoomGroup: 'Zoom de la moneda',
+    zoomIn: 'Acercar la moneda',
+    zoomOut: 'Alejar la moneda',
+    zoomReset: 'Restablecer zoom',
   },
   en: {
     docTitle: 'Coin Toss',
@@ -99,6 +107,10 @@ export const STRINGS: Record<Lang, StringTable> = {
     collapse: 'Hide',
     expand: 'Show',
     speed: 'Speed',
+    zoomGroup: 'Coin zoom',
+    zoomIn: 'Zoom in on the coin',
+    zoomOut: 'Zoom out of the coin',
+    zoomReset: 'Reset zoom',
   },
 };
 

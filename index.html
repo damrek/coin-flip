@@ -112,6 +112,13 @@
       </button>
     </div>
 
+    <div class="zoom" role="group" data-i18n-aria="zoomGroup">
+      <button type="button" class="zoom__btn" id="zoomOut" data-i18n-aria="zoomOut" aria-label="Alejar la moneda" disabled>−</button>
+      <output class="zoom__value" id="zoomReadout" for="zoomIn zoomOut">1×</output>
+      <button type="button" class="zoom__btn" id="zoomIn" data-i18n-aria="zoomIn" aria-label="Acercar la moneda">+</button>
+      <button type="button" class="zoom__btn zoom__btn--reset" id="zoomReset" data-i18n-aria="zoomReset" aria-label="Restablecer zoom" disabled>↺</button>
+    </div>
+
     <p class="hint" id="hint" data-i18n="hint">Pulsa la moneda</p>
     <p class="result" id="result" role="status" aria-live="polite"></p>
   </main>

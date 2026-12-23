@@ -22,6 +22,17 @@ export const SPEED_STEP = 0.25;
 export const SPEED_DEFAULT = 1;
 
 /**
+ * Coin zoom band. Buttons step by ZOOM_STEP; wheel and pinch snap to 0.05 so
+ * gestures feel smooth while staying deterministic. Zoom is session-only.
+ */
+export const ZOOM_MIN = 1;
+export const ZOOM_MAX = 2;
+export const ZOOM_STEP = 0.25;
+export const ZOOM_DEFAULT = 1;
+export const ZOOM_WHEEL_STEP = 0.15;
+export const ZOOM_SNAP = 0.05;
+
+/**
  * Persistence contract for the collapsible history panel. Values are the
  * exact strings 'true' (collapsed) and 'false' (expanded); absence means no
  * saved preference and the layout falls back to the viewport default
