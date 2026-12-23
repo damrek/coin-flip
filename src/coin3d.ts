@@ -21,6 +21,7 @@ import {
 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MODEL_URL } from './config.js';
+import { getZoom } from './zoom.js';
 
 /** Vertical travel of the coin at the apex, in coin radii. */
 const LIFT = 0.5;
@@ -45,6 +46,14 @@ export function isCoin3dActive(): boolean {
 
 export function isCoin3dFlipping(): boolean {
   return flipping;
+}
+
+/** Apply the active zoom factor to the perspective frustum and redraw. */
+export function setCoin3dZoom(value: number): void {
+  if (!camera) return;
+  camera.zoom = value;
+  camera.updateProjectionMatrix();
+  renderOnce();
 }
 
 function renderOnce(): void {
@@ -138,6 +147,8 @@ export async function initCoin3d(target: HTMLElement): Promise<boolean> {
   // coin the same size on screen.
   cam.position.set(0.02, 1.5, 9.6);
   cam.lookAt(0, 0, 0);
+  cam.zoom = getZoom();
+  cam.updateProjectionMatrix();
 
   const t = new Group();
   t.rotation.set(1.0, 0.14, 0);
@@ -203,7 +214,8 @@ export function flipCoin3d(options: FlipOptions): Promise<void> {
       const p = Math.min(1, (now - start) / Math.max(1, options.durationMs));
       // Same shape as the CSS keyframes: fast rise, braking fall.
       const lift = p < 0.45 ? easeOutCubic(p / 0.45) : 1 - easeInQuad((p - 0.45) / 0.55);
-      liftGroup.position.y = lift * LIFT;
+      // Shrink the arc as the frustum narrows so the apex stays in frame at 2×.
+      liftGroup.position.y = (lift * LIFT) / (camera?.zoom || 1);
       spin.rotation.x = from + (to - from) * easeOutCubic(p);
       renderOnce();
       if (p < 1) {
